@@ -1,13 +1,37 @@
 "use strict";
 
-const { readFileSync } = require("node:fs");
+const { existsSync, readFileSync } = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
 
+const prebuilt = path.join(
+  root,
+  "prebuilds",
+  `${process.platform}-${process.arch}`,
+  "tree-sitter-markdown-text.node"
+);
+
+function loadBinding() {
+  const candidates = [
+    prebuilt,
+    path.join(root, "build", "Release", "tree_sitter_markdown_text_binding.node"),
+  ];
+  for (const file of candidates) {
+    if (existsSync(file)) {
+      return require(file);
+    }
+  }
+  throw new Error(
+    `tree-sitter-markdown-text: no binary for ${process.platform}-${process.arch}. ` +
+      "Run `npm rebuild tree-sitter-markdown-text` with a C++ toolchain installed " +
+      "(Xcode Command Line Tools on macOS, Visual Studio Build Tools on Windows)."
+  );
+}
+
 const binding = typeof process.versions.bun === "string"
-  ? require(path.join(root, "prebuilds", `${process.platform}-${process.arch}`, "tree-sitter-markdown-text.node"))
-  : require("node-gyp-build")(root);
+  ? require(prebuilt)
+  : loadBinding();
 
 try {
   binding.nodeTypeInfo = require(path.join(root, "src", "node-types.json"));

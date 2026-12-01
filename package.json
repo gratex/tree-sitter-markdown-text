@@ -37,12 +37,12 @@
     "prebuilds/**",
     "bindings/node/*",
     "queries/*",
+    "scripts/install.js",
     "src/**",
     "*.wasm"
   ],
   "dependencies": {
-    "node-addon-api": "^8.5.0",
-    "node-gyp-build": "^4.8.4"
+    "node-addon-api": "^8.5.0"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.10.0",
@@ -67,7 +67,8 @@
     }
   },
   "scripts": {
-    "install": "node-gyp-build",
+    "install": "node scripts/install.js",
+    "build:prebuilds": "prebuildify --napi --strip",
     "prestart": "tree-sitter build --wasm",
     "start": "tree-sitter playground",
     "generate": "tree-sitter generate --abi 14",

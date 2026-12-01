@@ -1,4 +1,7 @@
 * text eol=lf
+# Native binaries must never go through text/eol filters
+*.node binary
+*.wasm binary
 
 src/*.json linguist-generated
 src/parser.c linguist-generated

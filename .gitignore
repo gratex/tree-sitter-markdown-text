@@ -6,8 +6,9 @@ target/
 
 # Node artifacts
 build/
-prebuilds/
 node_modules/
+# prebuilds/ is committed on purpose: consumers install this grammar from git,
+# so prebuilt .node binaries must ship in the repository (see packaging policy).
 
 # Swift artifacts
 .build/
